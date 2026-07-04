@@ -1,0 +1,58 @@
+Important selector notes
+========================
+
+Use CSS attribute selectors for IDs containing dots.
+Do not use #Action.AgentRDActSummaryAllListing.GOTO_NEXT__ because dots are treated as class separators.
+
+Correct:
+  [id='Action.AgentRDActSummaryAllListing.GOTO_NEXT__']
+
+First account-list Next candidates:
+  [id='Action.AgentRDActSummaryAllListing.GOTO_NEXT__']
+  input[type='submit'][title='Next'][value='>']
+  input[type='submit'][alt='Next'][value='>']
+
+Saved installment table:
+  #ListingTable31812881
+
+Saved installment radio:
+  input[type='radio'][name='CustomAgentRDAccountFG.SELECTED_INDEX']
+
+Modified column:
+  span[id^='HREF_CustomAgentRDAccountFG.MODIFIED_ARRAY']
+
+Row Save:
+  #Button11874602
+
+Pay all:
+  #PAY_ALL_SAVED_INSTALLMENTS
+
+Payment reference pattern:
+  C\d{9}
+
+Reports:
+  #sidebar a[id='Reports']
+
+Report List Reference No:
+  [id='CustomAgentRDAccountFG.EBANKING_REF_NUMBER']
+
+Report Status:
+  [id='CustomAgentRDAccountFG.INSTALLMENT_STATUS'] option value SUC
+
+Report Search:
+  #SearchBtn
+
+Report Search Results:
+  #SearchResults
+
+Download Details As:
+  [id='CustomAgentRDAccountFG.OUTFORMAT']
+
+PDF value:
+  5
+
+XLS value:
+  4
+
+Download OK:
+  #GENERATE_REPORT

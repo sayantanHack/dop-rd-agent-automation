@@ -1,0 +1,7 @@
+# Put your selected 12-digit account/book numbers here.
+# Comma-separated or line-by-line both work.
+# The portal input will receive comma-separated values.
+
+020014100952,020014102090,020016106496
+020017784589
+020018276568

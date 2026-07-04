@@ -1,0 +1,237 @@
+{
+  "_description": "Final complete flow. Login -> Accounts -> Agent Enquire -> Cash -> comma account input -> Fetch -> select accounts across pages -> Save -> modify saved installments across pages -> Pay All -> capture C reference -> Reports -> Search Success -> download PDF and XLS -> wait for ENTER before exit. Added CAPTCHA retry handling without changing the rest of the flow.",
+  "browser": {
+    "headless": false,
+    "slowMoMs": 100,
+    "userDataDir": "./browser-profile",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    }
+  },
+  "downloads": {
+    "folder": "./downloads"
+  },
+  "credentials": {
+    "agentIdEnv": "DOP_AGENT_ID",
+    "passwordEnv": "DOP_AGENT_PASSWORD",
+    "agentIdFallback": "",
+    "passwordFallback": ""
+  },
+  "site": {
+    "startUrl": "PASTE_REAL_LOGIN_URL_HERE"
+  },
+  "waits": {
+    "functionalTimeoutMs": 120000,
+    "postActionDelayMs": 900,
+    "loadingImageTimeoutMs": 8000,
+    "networkIdleTimeoutMs": 2500,
+    "useNetworkIdle": false
+  },
+  "login": {
+    "enabled": true,
+    "typingMode": "sequential",
+    "typingDelayMs": 45,
+    "agentIdInput": {
+      "by": "css",
+      "value": "[id='AuthenticationFG.USER_PRINCIPAL']"
+    },
+    "passwordInput": {
+      "by": "css",
+      "value": "[id='AuthenticationFG.ACCESS_CODE']"
+    },
+    "captchaImage": {
+      "by": "css",
+      "value": "#IMAGECAPTCHA"
+    },
+    "captchaInput": {
+      "by": "css",
+      "value": "[id='AuthenticationFG.VERIFICATION_CODE']"
+    },
+    "loginButton": {
+      "by": "css",
+      "value": "#VALIDATE_RM_PLUS_CREDENTIALS_CATCHA_DISABLED"
+    },
+    "manualCaptcha": true,
+    "manualCaptchaInstruction": "Type the CAPTCHA/Verification Code in the browser field, then press ENTER here.",
+    "loginSuccess": {
+      "by": "css",
+      "value": "#Accounts"
+    },
+    "loginFailureTexts": [
+      "invalid",
+      "incorrect",
+      "try again"
+    ],
+    "loginSuccessTimeoutMs": 120000,
+    "maxCaptchaAttempts": 5,
+    "captchaRetryErrorTexts": [
+      "Enter the characters that you see in the picture",
+      "characters that you see in the picture"
+    ]
+  },
+  "navigation": [
+    {
+      "name": "Click Accounts topbar link",
+      "enabled": true,
+      "click": {
+        "by": "css",
+        "value": "#Accounts"
+      },
+      "ready": {
+        "by": "css",
+        "value": "#sidebar a[id='Agent Enquire & Update Screen']"
+      }
+    },
+    {
+      "name": "Click Agent Enquire & Update Screen",
+      "enabled": true,
+      "click": {
+        "by": "css",
+        "value": "#sidebar a[id='Agent Enquire & Update Screen']"
+      },
+      "ready": {
+        "by": "css",
+        "value": "#SummaryList, [id='CustomAgentRDAccountFG.ACCOUNT_NUMBER_FOR_SEARCH']"
+      }
+    }
+  ],
+  "depositAccounts": {
+    "enabled": true,
+    "accountNumbersFile": "./selected-accounts.txt",
+    "accountInputSeparator": ",",
+    "payModeCashRadio": {
+      "by": "css",
+      "value": "input[name='CustomAgentRDAccountFG.PAY_MODE_SELECTED_FOR_TRN'][value='C']"
+    },
+    "accountTextarea": {
+      "by": "css",
+      "value": "[id='CustomAgentRDAccountFG.ACCOUNT_NUMBER_FOR_SEARCH']"
+    },
+    "fetchButton": {
+      "by": "css",
+      "value": "#Button3087042"
+    },
+    "table": {
+      "by": "css",
+      "value": "#SummaryList"
+    },
+    "rowSelector": "tr[id]",
+    "accountLinkInsideRow": "a[id^='HREF_CustomAgentRDAccountFG.ACCOUNT_NUMBER_ALL_ARRAY']",
+    "checkboxInsideRow": "input[type='checkbox'][id^='CustomAgentRDAccountFG.SELECT_INDEX_ARRAY']",
+    "saveButton": {
+      "by": "css",
+      "value": "#Button26553257"
+    },
+    "readyAfterFirstSave": {
+      "by": "css",
+      "value": "#ListingTable31812881, #PAY_ALL_SAVED_INSTALLMENTS"
+    },
+    "pauseBeforeFirstSave": true,
+    "failIfAnyTargetMissing": false,
+    "pagination": {
+      "enabled": true,
+      "maxPagesToScan": 75,
+      "stopWhenAllTargetsFound": false,
+      "nextPageCandidates": [
+        "[id='Action.AgentRDActSummaryAllListing.GOTO_NEXT__']",
+        "input[type='submit'][title='Next'][value='>']",
+        "input[type='submit'][alt='Next'][value='>']"
+      ],
+      "paginationText": {
+        "by": "css",
+        "value": ".paginationtxt1"
+      }
+    }
+  },
+  "savedInstallments": {
+    "enabled": true,
+    "table": {
+      "by": "css",
+      "value": "#ListingTable31812881"
+    },
+    "rowSelector": "tr[id]",
+    "radioInsideRow": "input[type='radio'][name='CustomAgentRDAccountFG.SELECTED_INDEX']",
+    "accountInsideRow": "span[id^='HREF_CustomAgentRDAccountFG.ACCOUNT_NUMBER_ARRAY']",
+    "modifiedInsideRow": "span[id^='HREF_CustomAgentRDAccountFG.MODIFIED_ARRAY']",
+    "rowSaveButton": {
+      "by": "css",
+      "value": "#Button11874602"
+    },
+    "payAllButton": {
+      "by": "css",
+      "value": "#PAY_ALL_SAVED_INSTALLMENTS"
+    },
+    "pauseBeforePayAll": true,
+    "successMessage": {
+      "by": "css",
+      "value": "#MessageDisplay_TABLE"
+    },
+    "pagination": {
+      "enabled": true,
+      "maxPagesToScan": 75,
+      "nextPageCandidates": [
+        "[id='Action.AgentRDActSummaryListing.GOTO_NEXT__']",
+        "[id='Action.AgentRDAccountSummaryListing.GOTO_NEXT__']",
+        "[id='Action.AgentRDAccountSummary.GOTO_NEXT__']",
+        "[id='Action.AgentRDActSummaryAllListing.GOTO_NEXT__']",
+        "input[type='submit'][title='Next'][value='>']",
+        "input[type='submit'][alt='Next'][value='>']"
+      ],
+      "paginationText": {
+        "by": "css",
+        "value": ".paginationtxt1"
+      }
+    }
+  },
+  "reports": {
+    "enabled": true,
+    "reportsSidebarLink": {
+      "by": "css",
+      "value": "#sidebar a[id='Reports']"
+    },
+    "referenceInput": {
+      "by": "css",
+      "value": "[id='CustomAgentRDAccountFG.EBANKING_REF_NUMBER']"
+    },
+    "statusSelect": {
+      "by": "css",
+      "value": "[id='CustomAgentRDAccountFG.INSTALLMENT_STATUS']"
+    },
+    "successStatusValue": "SUC",
+    "searchButton": {
+      "by": "css",
+      "value": "#SearchBtn"
+    },
+    "searchResults": {
+      "by": "css",
+      "value": "#SearchResults"
+    },
+    "downloadFormatSelect": {
+      "by": "css",
+      "value": "[id='CustomAgentRDAccountFG.OUTFORMAT']"
+    },
+    "generateReportButton": {
+      "by": "css",
+      "value": "#GENERATE_REPORT"
+    },
+    "downloadFormats": [
+      {
+        "label": "PDF",
+        "value": "5",
+        "extension": "pdf"
+      },
+      {
+        "label": "XLS",
+        "value": "4",
+        "extension": "xls"
+      }
+    ]
+  },
+  "debug": {
+    "screenshots": true,
+    "screenshotFolder": "./logs/screenshots",
+    "logFolder": "./logs",
+    "keepBrowserOpenUntilEnter": true
+  }
+}

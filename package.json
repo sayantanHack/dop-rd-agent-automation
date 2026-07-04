@@ -1,0 +1,14 @@
+{
+  "name": "chromium-dop-agent-automation-final-complete",
+  "version": "7.0.0",
+  "description": "Final DOP Agent automation: fast functional waits, account pagination, saved installment pagination, payment reference capture, PDF+XLS report download",
+  "main": "automate.js",
+  "scripts": {
+    "install-browsers": "playwright install chromium",
+    "start": "node automate.js config.dop-agent-final.json",
+    "record": "playwright codegen"
+  },
+  "dependencies": {
+    "playwright": "^1.55.0"
+  }
+}
